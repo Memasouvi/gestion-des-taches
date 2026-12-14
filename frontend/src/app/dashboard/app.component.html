@@ -1,10 +1,20 @@
 <div class="app-container">
   <header class="app-header">
-    <div class="header-title">
-      <h1>Gestion de Tâches</h1>
-      <span class="subtitle">Task Management Dashboard</span>
+    <div class="brand">
+      <div class="brand-mark">✦</div>
+      <div class="header-title">
+        <h1>Taskflow</h1>
+        <span class="subtitle">Make space for what matters</span>
+      </div>
     </div>
-    <button class="btn btn-primary" (click)="openCreateModal()">+ New Task</button>
+    <div class="header-actions">
+      <div class="profile-badge">
+        <span class="profile-avatar">{{ userName.charAt(0).toUpperCase() }}</span>
+        <span>{{ userName }}</span>
+      </div>
+      <button class="btn btn-logout" (click)="logout()">Log out</button>
+      <button class="btn btn-primary" (click)="openCreateModal()">+ New Task</button>
+    </div>
   </header>
 
   <section class="filters-bar">
@@ -58,6 +68,9 @@
           <div class="task-card-header">
             <span class="priority-badge" [ngClass]="getPriorityClass(task.priority)">
               {{ task.priority }}
+            </span>
+            <span class="status-badge" [ngClass]="'status-' + task.status.toLowerCase()">
+              {{ task.status.replace('_', ' ') }}
             </span>
             <span class="due-date" *ngIf="task.dueDate">Due: {{ task.dueDate }}</span>
           </div>

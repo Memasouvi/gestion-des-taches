@@ -7,7 +7,7 @@ import { Task, TaskPriority, TaskRequest, TaskStatus } from '../models/task.mode
   providedIn: 'root'
 })
 export class TaskService {
-  private readonly apiUrl = 'http://localhost:8080/api/tasks';
+  private readonly apiUrl = 'http://localhost:8081/api/tasks';
 
   constructor(private http: HttpClient) {}
 

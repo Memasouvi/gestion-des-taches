@@ -1,0 +1,58 @@
+<main class="auth-shell">
+  <div class="auth-orb auth-orb-one"></div>
+  <div class="auth-orb auth-orb-two"></div>
+  <a class="auth-brand" routerLink="/login" aria-label="Taskflow home">
+    <span class="auth-brand-mark">✦</span>
+    <span>taskflow</span>
+  </a>
+
+  <section class="auth-card">
+    <div class="auth-kicker"><span class="kicker-sparkle">✧</span> YOUR SPACE TO GET THINGS DONE</div>
+    <h1>{{ isRegister ? 'Create your account' : 'Welcome back' }}</h1>
+    <p class="auth-intro">
+      {{ isRegister ? 'A little more focus, a lot less overwhelm.' : 'Pick up right where your best work begins.' }}
+    </p>
+
+    <div class="auth-alert" [class.auth-alert-success]="alertType === 'success'" *ngIf="alertMessage" role="status">
+      <span>{{ alertType === 'success' ? '✓' : '!' }}</span>
+      {{ alertMessage }}
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="auth-field" *ngIf="isRegister">
+        <label for="fullName">Your name</label>
+        <input id="fullName" type="text" formControlName="fullName" autocomplete="name" placeholder="Alex Morgan" />
+        <small class="field-error" *ngIf="fullNameControl.touched && fullNameControl.hasError('required')">Please enter your name.</small>
+        <small class="field-error" *ngIf="fullNameControl.touched && fullNameControl.hasError('maxlength')">Name must be 100 characters or fewer.</small>
+      </div>
+
+      <div class="auth-field">
+        <label for="email">Email address</label>
+        <input id="email" type="email" formControlName="email" autocomplete="email" placeholder="you@example.com" />
+        <small class="field-error" *ngIf="emailControl.touched && emailControl.hasError('required')">Email is required.</small>
+        <small class="field-error" *ngIf="emailControl.touched && emailControl.hasError('email')">Enter a valid email address.</small>
+      </div>
+
+      <div class="auth-field">
+        <label for="password">Password</label>
+        <input id="password" type="password" formControlName="password" [attr.autocomplete]="isRegister ? 'new-password' : 'current-password'" placeholder="At least 8 characters" />
+        <small class="field-error" *ngIf="passwordControl.touched && passwordControl.hasError('required')">Password is required.</small>
+        <small class="field-error" *ngIf="passwordControl.touched && passwordControl.hasError('minlength')">Use at least 8 characters.</small>
+      </div>
+
+      <button class="auth-submit" type="submit" [disabled]="loading">
+        <span class="spinner" *ngIf="loading" aria-hidden="true"></span>
+        <span>{{ loading ? 'One moment…' : (isRegister ? 'Create my account' : 'Sign in') }}</span>
+        <span class="submit-arrow" *ngIf="!loading">→</span>
+      </button>
+    </form>
+
+    <p class="auth-switch" *ngIf="!isRegister">
+      New to Taskflow? <a routerLink="/register">Create an account</a>
+    </p>
+    <p class="auth-switch" *ngIf="isRegister">
+      Already have an account? <a routerLink="/login">Sign in</a>
+    </p>
+    <div class="auth-footnote"><span>✦</span> A calmer way to get things done</div>
+  </section>
+</main>
