@@ -1,28 +1,22 @@
 # Gestion des taches
 
-Application de gestion des taches : Angular (frontend), Spring Boot (backend), MySQL (base de donnees).
-Le projet entier se lance avec Docker, sans installer Java, Node ou MySQL.
+Task management application: Angular frontend, Spring Boot backend (Java 17), MySQL database.
 
-## Demarrage
+## Build & Run (Docker)
 
-Prerequis : Docker Desktop installe et demarre.
+```bash
+docker compose up -d --build
+```
 
-Depuis le dossier du projet, execute :
+Backend standalone image:
 
-    docker compose up -d --build
-
-Puis ouvre : http://localhost:4200
+```bash
+docker build -t task-backend ./backend
+docker run -p 8081:8081 task-backend
+```
 
 ## Ports
 
-- Frontend (Angular + Nginx) : 4200
-- Backend (Spring Boot) : 8081
-- MySQL : 3307
-
-## Commandes utiles
-
-    docker compose ps
-    docker compose logs -f backend
-    docker compose down
-
-Attention : ne pas utiliser docker compose down -v, cela supprime la base de donnees.
+- Frontend: `4200`
+- Backend: `8081`
+- MySQL: `3307`
