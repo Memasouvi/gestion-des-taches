@@ -4,7 +4,10 @@ Task management application: Angular frontend, Spring Boot backend (Java 17), My
 
 ## Build & Run (Docker)
 
+Copy `.env.example` to `.env` and set your passwords before starting:
+
 ```bash
+cp .env.example .env
 docker compose up -d --build
 ```
 
